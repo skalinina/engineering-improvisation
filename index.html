@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Improvisation</title>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="three.min.js" defer></script>
+  <script src="script.js?v=9" defer></script>
+</head>
+<body>
+  <header>
+    <a href="#home" class="site-title" data-screen="home" aria-label="Инженерная импровизация — на главную">Инженерная<br>импровизация<span class="title-dot">.</span></a>
+    <nav aria-label="Навигация">
+      <button type="button" data-screen="rules">Правила</button>
+      <button type="button" data-screen="game">Игра</button>
+      <button type="button" data-screen="about">Обо мне</button>
+    </nav>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="home-layout">
+        <div>
+          <h1 id="home-title"><span class="home-topic">Знакомые темы.</span><br><span>Неожиданные ответы.</span></h1>
+          <p class="home-intro">Инженерные понятия, немного фантазии и версии, которые хочется услышать.</p>
+          <div class="home-actions"><button type="button" data-screen="game">Начать игру</button><button type="button" data-screen="rules">Как играть</button></div>
+        </div>
+        <div class="home-art" aria-hidden="true"><span class="home-die home-die-topic">D20</span><span class="home-die home-die-action">D8</span></div>
+      </div>
+    </section>
+    <section id="rules" aria-labelledby="rules-title" hidden>
+      <h2 id="rules-title">Правила игры</h2>
+      <p>Обсудите задание вместе и поделитесь своей версией с залом.</p>
+      <p>Сначала бросьте D20 и узнайте тему. Затем бросьте D8, чтобы получить задание.</p>
+  <!-- Edit the list items below to change the faces of the dice. -->
+  <div id="dice-content">
+    <h3 class="rules-heading actions-heading">Задания <span>D8</span></h3>
+    <ol id="actions" class="dice-cards">
+      <li><strong>Объясни без термина</strong><p>Объясни идею, не используя её название и однокоренные слова.</p></li>
+      <li><strong>Придумай жизненную аналогию</strong><p>Найди похожую ситуацию вне IT.</p></li>
+      <li><strong>Заполни анкету знакомств</strong><p>Напиши одну-две фразы от лица технологии или понятия.</p></li>
+      <li><strong>Напиши отзыв</strong><p>Придумай отзыв от пользователя или разработчика.</p></li>
+      <li><strong>Придумай название фильма</strong><p>Обыграй тему в названии фильма.</p></li>
+      <li><strong>Объясни по-дворовому</strong><p>Объясни понятие простым дворовым языком, как друзьям на улице.</p></li>
+      <li><strong>Объясни пятилетнему ребёнку</strong><p>Расскажи об идее так, чтобы её понял ребёнок.</p></li>
+      <li><strong>Придумай суперсилу с дебафом</strong><p>Придумай способность, связанную с темой, и её ограничение.</p></li>
+    </ol>
+    <h3 class="rules-heading topics-heading">Темы <span>D20</span></h3>
+    <ol id="topics" class="dice-cards">
+      <li>Кеширование</li><li>Очередь сообщений</li><li>API</li><li>Микросервисы</li><li>Монолит</li>
+      <li>Технический долг</li><li>Состояние гонки</li><li>Повтор запроса</li><li>Идемпотентность</li><li>Транзакция</li>
+      <li>Балансировка нагрузки</li><li>Репликация</li><li>Асинхронная обработка</li><li>Резервное копирование</li><li>Версионирование API</li>
+      <li>Авторизация</li><li>Аутентификация</li><li>Тайм-аут</li><li>Логирование</li><li>Требования</li>
+    </ol>
+  </div>
+      <button type="button" data-screen="game">Начать игру</button>
+    </section>
+    <section id="game" aria-labelledby="game-title" hidden>
+      <h2 id="game-title">Бросаем кубики</h2>
+      <div class="game-controls"><button type="button" id="roll-topic">Бросить тему · D20</button>
+      <button type="button" id="roll-action" disabled>Бросить задание · D8</button>
+      <button type="button" id="reset-dice">Сбросить кубики</button></div>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div><div id="topic-die" class="die-view" aria-hidden="true"></div><p id="topic-result">Ждёт броска</p></div>
+        <div><div id="action-die" class="die-view" aria-hidden="true"></div><p id="action-result">Ждёт броска</p></div>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-title" hidden>
+      <h2 id="about-title">Давайте знакомиться</h2>
+      <p><strong>Имя:</strong> Здесь будет имя ведущей.</p>
+      <div class="placeholder" role="img" aria-label="Место для фотографии ведущей">Фотография</div>
+      <p>Здесь будет короткий рассказ обо мне.</p>
+      <h3>Контакты</h3>
+      <div class="contact-cards">
+        <div><h4>LinkedIn</h4><div class="placeholder" role="img" aria-label="Место для QR-кода LinkedIn">QR code</div><p>LinkedIn — ссылка скоро появится.</p></div>
+        <div><h4>Tech Analytics Club</h4><div class="placeholder" role="img" aria-label="Место для QR-кода Tech Analytics Club">QR code</div><p>Tech Analytics Club — ссылка скоро появится.</p></div>
+        <div><h4>Women in Tech</h4><div class="placeholder" role="img" aria-label="Место для QR-кода Women in Tech">QR code</div><p>Women in Tech — ссылка скоро появится.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
