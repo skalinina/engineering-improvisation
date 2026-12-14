@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Improvisation</title>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script src="phaser.min.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="script.js?v=14" defer></script>
+</head>
+<body>
+  <header>
+    <a href="#home" class="site-title" data-screen="home" aria-label="Инженерная импровизация — на главную">Инженерная<br>импровизация<span class="title-dot">.</span></a>
+    <nav aria-label="Навигация">
+      <button type="button" data-screen="rules">Правила</button>
+      <button type="button" data-screen="game">Игра</button>
+      <button type="button" data-screen="about">Обо мне</button>
+    <button id="language" type="button">EN</button></nav>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="home-layout">
+        <div>
+          <h1 id="home-title"><span class="home-topic">Знакомые темы</span><br><span>Неожиданные ответы</span></h1>
+          <p class="home-intro">Инженерные понятия, немного фантазии и версии, которые хочется услышать</p>
+          <div class="home-actions"><button type="button" data-screen="game">Начать игру</button><button type="button" data-screen="rules">Как играть</button></div>
+        </div>
+        <div class="home-art" aria-hidden="true"><span class="home-die home-die-topic">D20</span><span class="home-die home-die-action">D8</span></div>
+      </div>
+    </section>
+    <section id="rules" aria-labelledby="rules-title" hidden>
+      <h2 id="rules-title">Правила игры</h2>
+      <p id="intro"></p>
+      <ol id="steps"></ol>
+      <div id="dice-content">
+        <h3 class="rules-heading actions-heading"><b></b> <span>D8</span></h3>
+        <ol id="actions" class="dice-cards"></ol>
+        <h3 class="rules-heading topics-heading"><b></b> <span>D20</span></h3>
+        <ol id="topics" class="dice-cards"></ol>
+      </div>
+      <button type="button" data-screen="game">Начать игру</button>
+    </section>
+    <section id="game" aria-labelledby="game-title" hidden>
+      <h2 id="game-title" class="sr-only">Бросаем кубики</h2>
+      <div class="game-stage">
+        <div class="stage-cloud cloud-a" aria-hidden="true"></div><div class="stage-cloud cloud-b" aria-hidden="true"></div>
+        <div class="results" aria-atomic="true">
+          <article class="game-card topic-card"><h3>Тема</h3><div id="topic-die" class="die-view" aria-hidden="true"></div><p aria-live="polite" id="topic-result">Ждёт броска</p><button type="button" id="roll-topic" disabled>Бросить тему</button></article>
+          <div class="timer">
+            <div role="timer" id="clock">01:00</div>
+            <div class="track"><div id="meter"></div></div>
+            <button id="start">Старт</button>
+            <button id="restart">Сброс</button>
+          </div>
+          <article class="game-card action-card"><h3>Задание</h3><div id="action-die" class="die-view" aria-hidden="true"></div><p aria-live="polite" id="action-result">Ждёт броска</p><button type="button" id="roll-action" disabled>Бросить задание</button></article>
+        </div>
+        <div class="stage-footer"><button id="example" disabled>Показать пример</button><button type="button" id="reset-dice" disabled>Сбросить кубики</button></div>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-title" hidden>
+      <h2 id="about-title">Софья Калинина</h2>
+      <div class="about-bio">
+        <p>Главный системный аналитик</p>
+        <p>Соорганизатор Tech Analyst Club</p>
+        <p>Спикер и гость подкастов</p>
+        <p>Women in Tech: ментор и волонтёр</p>
+        <p>Волонтёр международной организации и конференций</p>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card linkedin-card"><a href="https://www.linkedin.com/in/skalinina/" target="_blank" rel="noopener noreferrer"><span class="qr-frame"><img src="qr/linkedin.png" alt="QR-код на профиль LinkedIn" width="240" height="240"></span><span>LinkedIn</span></a></div>
+        <div class="contact-card women-card"><a href="https://t.me/womenintechrus" target="_blank" rel="noopener noreferrer"><span class="qr-frame"><img src="qr/women-in-tech.png" alt="QR-код на Women in Tech в Telegram" width="240" height="240"></span><span>Women in Tech</span></a></div>
+        <div class="contact-card club-card"><img class="club-bird" src="club-bird-v2.png" alt="" aria-hidden="true"><a href="https://tech-analyst.ai/" target="_blank" rel="noopener noreferrer"><span class="qr-frame"><img src="qr/tech-analyst-club.png" alt="QR-код на сайт Tech Analyst Club" width="240" height="240"></span><span>Tech Analyst Club</span></a></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="sample" aria-labelledby="sample-title">
+    <strong id="sample-title"></strong>
+    <p id="answer" aria-live="polite"></p>
+    <button id="next">Ещё пример</button>
+    <button id="close">Закрыть</button>
+  </dialog>
+</body>
+</html>
