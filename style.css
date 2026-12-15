@@ -110,10 +110,10 @@ main:has(#game:not([hidden])) { padding-bottom:1rem }
 #meter { height:100%; background:repeating-linear-gradient(90deg,transparent 0 12px,#142c48 12px 14px),var(--bar,#00867f) }
 .urgent { color:#b31929; --bar:#c52a38 }
 .timer button { padding:.4rem .55rem; min-height:42px }
-dialog { width:min(90vw,760px); padding:clamp(1rem,3vw,3rem) }
+dialog { width:min(92vw,940px); padding:clamp(1rem,3vw,3rem) }
 dialog::backdrop { background:#071e39b8 }
 #sample-title { font-size:clamp(1rem,1.7vw,1.5rem); color:#006774 }
-#answer { font-weight:800; line-height:1.15; font-size:clamp(1.45rem,3vw,3rem); overflow-wrap:anywhere }
+#answer { font-weight:800; line-height:1.15; font-size:clamp(1.2rem,min(2.6vw,4.6vh),2.65rem); overflow-wrap:anywhere }
 dialog button { margin:.4rem }
 @media (max-width:1000px) {
   .game-card { grid-template-rows:auto minmax(0,1fr) 9.5rem auto }
